@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-m3-surface: #ffffff;
+  --color-m3-surface-dim: #f4f6fa;
+  --color-m3-container-low: #f3f5f8;
+  --color-m3-container: #e8edf5;
+  --color-m3-container-high: #dfe6f0;
+  --color-m3-primary: #0b57d0;
+  --color-m3-primary-hover: #0847ad;
+  --color-m3-primary-container: #d3e3fd;
+  --color-m3-on-primary-container: #041e49;
+  --color-m3-on-surface: #1f1f1f;
+  --color-m3-on-surface-variant: #5f6368;
+  --color-m3-outline-variant: #e3e7ee;
+  --color-m3-error: #b3261e;
+  --color-m3-error-container: #fce8e6;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  button {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Material 3 touch ripple */
+@keyframes m3-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+.m3-ripple-circle {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: m3-ripple 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle mobile bottom sheet slide-up */
+@keyframes sheet-slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 180ms ease-out forwards;
+}
+
+@keyframes result-pop {
+  from {
+    opacity: 0.6;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-result-pop {
+  animation: result-pop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Clean hidden scrollbar for long expressions */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect safe area insets on mobile devices */
+.pb-safe-pad {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-ripple-circle,
+  .animate-sheet-up,
+  .animate-fade-in,
+  .animate-result-pop {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

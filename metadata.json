@@ -1,0 +1,6 @@
+{
+  "name": "Material Calculator",
+  "description": "A clean white Material 3 mobile calculator with memory keys, live preview, calculation history, and keyboard support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
